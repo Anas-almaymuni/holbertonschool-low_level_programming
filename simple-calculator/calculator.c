@@ -1,7 +1,6 @@
 #include <stdio.h>
 
-/* print the menu */
-void show_menu(void)
+void menu(void)
 {
 	printf("Simple Calculator\n");
 	printf("1) Add\n");
@@ -9,51 +8,67 @@ void show_menu(void)
 	printf("3) Multiply\n");
 	printf("4) Divide\n");
 	printf("0) Quit\n");
+	printf("Choice: ");
 }
 
-/* ask the user for one number and return it */
-int get_num(char letter)
+/* reads A or B, decimals are allowed */
+double read_side(char side)
 {
-	int num = 0;
+	double num = 0;
 
-	printf("%c: ", letter);
-	scanf("%d", &num);
+	printf("%c: ", side);
+	scanf("%lf", &num);
 	return (num);
 }
 
 int main(void)
 {
-	int pick;
-	int a, b;
+	int choice;
+	double a, b, total = 0;
 
 	while (1)
 	{
-		show_menu();
-		printf("Choice: ");
-		scanf("%d", &pick);
+		menu();
+		scanf("%d", &choice);
 
-		if (pick == 0)
-		{
-			printf("Bye!\n");
+		if (choice == 0)
 			break;
-		}
-		else if (pick < 0 || pick > 4)
+
+		if (choice < 0 || choice > 4)
 		{
 			printf("Invalid choice\n");
+			continue;
 		}
-		else if (pick <= 3)
-		{
-			a = get_num('A');
-			b = get_num('B');
 
-			if (pick == 1)
-				printf("Result: %d\n", a + b);
-			else if (pick == 2)
-				printf("Result: %d\n", a - b);
-			else
-				printf("Result: %d\n", a * b);
+		a = read_side('A');
+		b = read_side('B');
+
+		switch (choice)
+		{
+		case 1:
+			total = a + b;
+			break;
+		case 2:
+			total = a - b;
+			break;
+		case 3:
+			total = a * b;
+			break;
+		case 4:
+			/* nothing can be split into 0 parts */
+			if (b == 0)
+			{
+				printf("Error: division by zero\n");
+				continue;
+			}
+			total = a / b;
+			break;
 		}
+
+		/* + 0 turns -0 into 0 */
+		printf("Result: %.10g\n", total + 0);
 	}
 
-	return 0;
+	printf("Bye!\n");
+	return (0);
 }
