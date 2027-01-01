@@ -11,31 +11,49 @@ void menu(void)
 	printf("Choice: ");
 }
 
+/* throws away what is left of a bad line */
+int skip_line(void)
+{
+	int c = getchar();
+
+	while (c != '\n' && c != EOF)
+		c = getchar();
+	return (c);
+}
+
 /* reads A or B, decimals are allowed */
 double read_side(char side)
 {
 	double num = 0;
 
 	printf("%c: ", side);
-	scanf("%lf", &num);
+	while (scanf("%lf", &num) != 1)
+	{
+		printf("Invalid number\n");
+		if (skip_line() == EOF)
+			return (0);
+		printf("%c: ", side);
+	}
 	return (num);
 }
 
 int main(void)
 {
-	int choice;
+	int choice, got;
 	double a, b, total = 0;
 
 	while (1)
 	{
 		menu();
-		scanf("%d", &choice);
+		got = scanf("%d", &choice);
 
-		if (choice == 0)
+		if (got == EOF || (got == 1 && choice == 0))
 			break;
 
-		if (choice < 0 || choice > 4)
+		if (got != 1 || choice < 0 || choice > 4)
 		{
+			if (got != 1)
+				skip_line();
 			printf("Invalid choice\n");
 			continue;
 		}
