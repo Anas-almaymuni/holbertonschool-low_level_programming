@@ -10,9 +10,19 @@ void show_menu(void)
 	printf("0) Quit\n");
 }
 
+int ask(char name)
+{
+	int num = 0;
+
+	printf("%c: ", name);
+	scanf("%d", &num);
+	return (num);
+}
+
 int main(void)
 {
 	int opt;
+	int a, b;
 
 	while (1)
 	{
@@ -28,6 +38,12 @@ int main(void)
 		else if (opt < 0 || opt > 4)
 		{
 			printf("Invalid choice\n");
+		}
+		else if (opt == 1)
+		{
+			a = ask('A');
+			b = ask('B');
+			printf("Result: %d\n", a + b);
 		}
 	}
 
